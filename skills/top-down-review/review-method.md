@@ -173,6 +173,7 @@ Keep a finding only if you can answer each question:
 - What confirms it and every assumption behind it: code, a contract, a test, or documentation?
   Confirm it along the whole path the input takes, not only where you saw the condition: an earlier step may transform the input or send it elsewhere.
   For the behavior of a framework, ORM, database, or library, check the version the project actually uses, from the lockfile, even when it is not installed locally.
+  When the problem needs data or state that must already exist, such as records saved under an old rule, confirm that it exists where the change ships, for example that the affected feature is already in use; if the code, the task statement, and the user cannot confirm it, raise it as an open question instead.
 - Does the change introduce or materially worsen the problem, or leave unsolved what its task requires?
   When the change wraps or reimplements a library or existing code, check how that code behaves in the same scenario before attributing the behavior to the change.
   Mention a material problem that fails this check in one line as outside the change.
