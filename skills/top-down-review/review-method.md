@@ -167,6 +167,9 @@ Check that each addition stands where its reader looks for it, not where it was 
 Keep a finding only if you can answer each question:
 
 - Which concrete scenario or consumer exposes the problem?
+  For a failure, such as an error, a lost value, or a wrong result, name the use that fails: a scenario or requirement of the task, behavior that worked before the change, or an existing or documented use of what the change adds or changes.
+  Conditions that such a use can meet in practice, such as hostile input at a trust boundary, a concurrent operation, or a partial failure, count as part of it.
+  A scenario you made up is not enough, even when you reproduce it; mention a material one in one line as outside the task.
 - What confirms it and every assumption behind it: code, a contract, a test, or documentation?
   Confirm it along the whole path the input takes, not only where you saw the condition: an earlier step may transform the input or send it elsewhere.
   For the behavior of a framework, ORM, database, or library, check the version the project actually uses, from the lockfile, even when it is not installed locally.
@@ -192,7 +195,7 @@ Sort what the review found into these categories:
 - **Alternatives** — useful options equivalent to the implemented one or not worth the switch; not micro-style.
 - **Open questions** — assumptions the conclusion rests on and decisions that need confirmation; only what affects the conclusion or further actions.
   When the answer to a question determines whether the change is needed at all, make resolving it the main conclusion of the review and name the findings and polish that should wait for the answer.
-- **Residual risk** — what remained unchecked or uncertain, and material problems outside the change.
+- **Residual risk** — what remained unchecked or uncertain, and material problems outside the change or the task.
 
 Give each finding its file and line, the concrete harm, and a concrete change rather than general advice.
 If no fix is confirmed, state the required outcome instead.
