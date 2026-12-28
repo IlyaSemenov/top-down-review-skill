@@ -183,8 +183,8 @@ An open product decision stays an open question under an explicit assumption, se
 If confirmation needs a runtime check you did not run, report a residual risk and name the check.
 
 Propose the minimal change that achieves the required outcome only after checking that it works in the proposed form.
-When the finding prescribes a specific shape of the fix, sketch it against the actual code and check it on every use of the API or value it changes, such as other callers and chained calls, not only where the problem shows.
-When no change passes this check, give the outcome and leave the form of the fix open.
+Before prescribing a specific fix, sketch it against the actual code and check every use of the API, value, or shared state it changes, including other callers, chained calls, and readers that do not set the state.
+If the check fails or remains incomplete, state the required outcome and leave the form of the fix open.
 
 ## Results
 
