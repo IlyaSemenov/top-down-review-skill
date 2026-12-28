@@ -143,7 +143,7 @@ Check that each addition stands where its reader looks for it, not where it was 
 
 #### Naming
 
-- Check every new or changed name: types, functions, variables, files, options, keys, and fields.
+- For every new or renamed type, function, variable, file, option, key, or field, determine its purpose from the code, and check that in its context the name makes this purpose clear and tells it apart from similar code.
   A name that is vague, inaccurate, distorts the domain model, or breaks the project's naming pattern is an issue, not a matter of taste.
 - For each new name of a domain entity or concept — in identifiers, comments, user-facing texts, and documentation — search with `rg` for how it is already named in the schema, types, API, documentation, and UI.
   Local names of variables and helpers need no search.
