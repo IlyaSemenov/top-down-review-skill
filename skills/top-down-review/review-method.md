@@ -133,13 +133,13 @@ The checks below are not exhaustive: when you notice a risk outside them, check 
 
 #### Placement
 
-Check that each addition stands where its reader looks for it, not where it was convenient to append:
+Check that each addition stands where its reader looks for it, not where it was convenient to add:
 
 - A text fits the reader and purpose of its document and of the passage it joins: an implementation or maintenance detail does not belong in a user-facing description of behavior.
 - An added text matches the level of detail of the neighboring sections: a paragraph about one rare case in a section that describes every other case in one line is a finding.
-- A function, a test, or a `describe` block takes its place in the logical order of its file, such as happy path → main contract → errors → edge cases.
-  The diff does not show this order: for each file where the change adds one, read the names of the existing ones in file order and check that each addition stands at its logical place among them.
-  An addition appended at the end of its file or block is a finding unless the end is its logical place.
+- New and moved code takes its logical place in its file: a declaration near related ones, a call among similar calls, and a test or a `describe` block in an order such as happy path → main contract → errors → edge cases.
+  Read the surrounding file or block in order to see where each addition belongs.
+  Report an addition, especially one at the very start or end, when you can name a more logical place and what makes it so, such as the group of constants it belongs to.
 
 #### Naming
 
